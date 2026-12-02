@@ -8,7 +8,13 @@
   var heading = document.getElementById("cal-heading"), tz = document.getElementById("tz"), done = document.getElementById("booked-panel");
   var store = {get:function(k){try{return sessionStorage.getItem(k);}catch(e){return null;}}, set:function(k,v){try{sessionStorage.setItem(k,v);}catch(e){}}};
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var loaded = false, failTimer = null;
+  var loaded = false, failTimer = null, calendarTracked = false;
+  function onIframeReady(){
+    if(loading) loading.hidden = true;
+    if(failTimer){ clearTimeout(failTimer); failTimer = null; }
+    if(fallback) fallback.hidden = true;
+    if(!calendarTracked){ calendarTracked = true; track("calendar_loaded"); }
+  }
   try{ tz.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g," "); }catch(e){}
   function utm(){ var u={}; try{ u = JSON.parse(store.get("ea_utm")||"{}"); }catch(e){} var q=new URLSearchParams(location.search);
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","ref"].forEach(function(k){ if(q.get(k)) u[k]=q.get(k).slice(0,100); }); return u; }
@@ -36,6 +42,14 @@
       utm: {} };
     var map = {utmSource:u.utm_source, utmMedium:u.utm_medium, utmCampaign:u.utm_campaign, utmContent:u.utm_content || u.ref, utmTerm:u.utm_term};
     Object.keys(map).forEach(function(k){ if(map[k]) opts.utm[k] = map[k]; });
+    if(box.querySelector("iframe")) onIframeReady();
+    else if("MutationObserver" in window){
+      var obs = new MutationObserver(function(){ if(box.querySelector("iframe")){ onIframeReady(); obs.disconnect(); } });
+      obs.observe(box, {childList:true, subtree:true});
+    }else{
+      var poll = setInterval(function(){ if(box.querySelector("iframe")){ onIframeReady(); clearInterval(poll); } }, 250);
+      setTimeout(function(){ clearInterval(poll); }, 8000);
+    }
     failTimer = setTimeout(function(){ if(!box.querySelector("iframe")){ fallback.hidden = false; loading.textContent = "The calendar is slow to load."; } }, 8000);
     var s = document.createElement("script");
     s.src = "https://assets.calendly.com/assets/external/widget.js"; s.async = true;
@@ -46,7 +60,7 @@
   window.addEventListener("message", function(e){
     if(e.origin !== "https://calendly.com" || !e.data || typeof e.data.event !== "string") return;
     var ev = e.data.event;
-    if(ev === "calendly.event_type_viewed"){ clearTimeout(failTimer); loading.hidden = true; fallback.hidden = true; track("calendar_loaded"); }
+    if(ev === "calendly.event_type_viewed"){ onIframeReady(); }
     if(ev === "calendly.date_and_time_selected"){ track("calendar_slot_selected"); }
     if(ev === "calendly.event_scheduled"){
       track("booking_confirmed");

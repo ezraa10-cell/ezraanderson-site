@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Builds the static pages of ezraanderson.org from site.config.json.
-Any config value still holding a {{TOKEN}} counts as missing, and the part of the page that needs it is left out."""
+Any config value that is empty counts as missing, and the part of the page that needs it is left out."""
 import json, datetime, html, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cfg = json.load(open(os.path.join(ROOT, "site.config.json")))
 F = cfg["flags"]
-def has(v): return bool(v) and "{{" not in str(v)
+def has(v): return bool(v)
 E = html.escape
 SITE = "https://ezraanderson.org"
 NAME = cfg["displayName"]
@@ -114,7 +114,7 @@ def home():
 <section class="hero" id="top" aria-labelledby="hero-h"><div class="wrap hero-grid">
 <div class="hero-copy">
 <p class="eyebrow">Now hiring · Summer 2027{region}</p>
-<h1 id="hero-h">Sell fiber door to door this summer. <span class="accent">Get paid on what you sell.</span></h1>
+<h1 id="hero-h">Sell fiber door to door this summer. <span class="accent">Get paid on what&nbsp;you&nbsp;sell.</span></h1>
 <p class="lead">I'm Ezra. I'm building a team to sell C Spire fiber for summer 2027, with training and commission pay. Book a {MIN}-minute call and we'll see if it's a fit.</p>
 {cta("hero", attr=' data-hero-cta')}
 <a class="text-link" href="#how">See how it works &darr;</a>
@@ -161,7 +161,7 @@ def home():
 <h2 id="final-h">Ten minutes. If it's not for you, we'll both know.</h2>
 <p class="lead">Pick a time that works for you. I'll call you.</p>
 {cta("final")}
-<p class="sub-link">Not ready yet? <a href="/stay-in-touch/">That's okay Not ready? <a href="/stay-in-touch/">Get a short overview &rarr;</a>rarr;</a></p>
+<p class="sub-link">Not ready yet? <a href="/stay-in-touch/">Get a short overview →</a></p>
 </div></section>
 </main>
 <div class="sticky-cta" aria-hidden="true"><a class="btn" href="/book/" data-cta="sticky" tabindex="-1">Book a {MIN}-min call</a><small>I call you · No pressure</small></div>
@@ -264,5 +264,5 @@ for rel, content in pages.items():
 urls = ["/", "/book/", "/privacy/", "/sms-terms/", "/earnings-disclaimer/"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{BUILD_DATE}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /booked/\n\nSitemap: {SITE}/sitemap.xml\n")
+open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /booked/\nDisallow: /site.config.json\n\nSitemap: {SITE}/sitemap.xml\n")
 print("built", len(pages), "pages")

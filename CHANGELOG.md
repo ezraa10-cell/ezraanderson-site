@@ -1,5 +1,20 @@
 # Changelog: ezraanderson.org
 
+
+## 2026-12-02: Recheck punch list (72/100, no blockers)
+
+Applied the critique bot's exact tweaks from `/workspace/audits/ezraanderson/recheck-changes.md`:
+
+1. Final CTA is one link: "Not ready yet? Get a short overview →" (no nested anchors, no leftover rarr;).
+2. Hero gold line uses non-breaking spaces so "what you sell." stays together.
+3. Sticky bar padding is 16 px on the sides; `body.has-sticky` bottom padding is `112px + safe-area`. Hide-on-final-band logic is unchanged.
+4. `/book/` hides "Loading times…" as soon as the Calendly iframe appears (MutationObserver), not only on the postMessage. Track `calendar_loaded` once. 8-second fallback stays.
+5. Text links (`.small`, `.legal`, `.disclaimer`, `.sub-link`, `.consent`, `.card`, `.lead`) have a 44 px min-height.
+6. In-page anchors `#how`, `#pay`, `#process`, `#about`, `#faq`, `#top` have `scroll-margin-top: 88px`.
+7. On viewports under 700 px the proof strip is a centered column with no leftover left rules.
+8. `site.config.json` uses empty strings for missing values (no placeholder token syntax). `robots.txt` disallows `/site.config.json`.
+9. Optional: hero portrait `object-position: 50% 20%` for a little more headroom. `/404.html` already has `noindex,follow`.
+
 ## 2026-12-02: Rebuild as a fiber sales recruiting site (launch mode)
 Built from the Website Audit brief (`/workspace/audits/ezraanderson/site-builder-brief.md`, audit score 38/100). Ezra approved the rebuild and publish on Dec 2, 2026.
 The previous site is saved as the tag and branch `backup-pre-rebuild-2026-12-02`.
@@ -19,7 +34,7 @@ The previous site is saved as the tag and branch `backup-pre-rebuild-2026-12-02`
 | 10. 545 KB portrait | Removed. Hero is a 4:5 crop: 71 KB (800w WebP), 111 KB (1200w WebP), 105 KB JPEG fallback; About photo 38 KB WebP |
 
 ### Launch mode: what is hidden until Ezra sends real content
-Flags in `site.config.json` are all off for proof strip stats, team, reviews, pay numbers, welcome video and day-in-the-life. Also left out because the facts are missing: city/region in the eyebrow, hours, territory, training detail, pay table rows, contact email/phone/socials, the C Spire footer disclosure, and the "stay in touch" form. `scripts/build.py` drops any part that would need a `{{TOKEN}}`; `node scripts/check-placeholders.js` fails if a token reaches shipped HTML (run it before every push; GitHub Pages here deploys straight from `main`, so there is no workflow step).
+Flags in `site.config.json` are all off for proof strip stats, team, reviews, pay numbers, welcome video and day-in-the-life. Also left out because the facts are missing: city/region in the eyebrow, hours, territory, training detail, pay table rows, contact email/phone/socials, the C Spire footer disclosure, and the "stay in touch" form. `scripts/build.py` drops any part whose config value is empty; `node scripts/check-placeholders.js` fails if a placeholder token reaches any public file (run it before every push; GitHub Pages here deploys straight from `main`, so there is no workflow step). Missing values in `site.config.json` are empty strings, not token marks.
 
 ### (b) Ezra action items (Appendix A)
 - Confirm the Calendly link and event (Intro Call, 10 min). Account timezone is America/Denver; check availability hours.

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /booked/
+Disallow: /site.config.json
 
 Sitemap: https://ezraanderson.org/sitemap.xml
