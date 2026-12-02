@@ -1,6 +1,11 @@
 # Changelog: ezraanderson.org
 
 
+## 2026-12-02: Optional polish after the 77/100 pass
+
+- Mobile sticky bar background is solid `#0d1410` instead of a translucent rgba.
+- Hero portrait crop starts 160px higher so the cap has room under the rounded corner.
+
 ## 2026-12-02: Recheck punch list (72/100, no blockers)
 
 Applied the critique bot's exact tweaks from `/workspace/audits/ezraanderson/recheck-changes.md`:
