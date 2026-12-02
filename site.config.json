@@ -1,0 +1,23 @@
+{
+  "displayName": "Ezra Anderson-Wyche",
+  "callMinutes": 10,
+  "calendlyUrl": "https://calendly.com/ezraa10/recruiting-intro-call",
+  "email": "{{EMAIL}}",
+  "phone": "{{PHONE}}",
+  "instagram": "{{INSTAGRAM_URL}}",
+  "tiktok": "{{TIKTOK_URL}}",
+  "ga4": "{{GA4_MEASUREMENT_ID_OR_NONE}}",
+  "cityRegion": "{{CITY_REGION}}",
+  "cspireFooterDisclosure": "{{CSPIRE_RELATIONSHIP_FOOTER_DISCLOSURE}}",
+  "flags": {
+    "showProofStrip": false,
+    "showTeam": false,
+    "showPayNumbers": false,
+    "showWelcomeVideo": false,
+    "showOtherPaths": true,
+    "showReviews": false,
+    "showDayInLife": false
+  },
+  "welcomeVideoUrl": "{{WELCOME_VIDEO_URL}}",
+  "heroVideoUrl": "{{OPTIONAL_HERO_VIDEO_URL}}"
+}

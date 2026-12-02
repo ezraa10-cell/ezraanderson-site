@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /booked/
+
+Sitemap: https://ezraanderson.org/sitemap.xml
