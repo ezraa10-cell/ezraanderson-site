@@ -13,21 +13,21 @@ Built from `reset-brief.md` on top of 23e7c27 (pre-reset tag `pre-reset-2026-12-
 | 1 | title | removed the product word |
 | 2 | meta description, OG, Twitter, JSON-LD | now: "I'm Ezra. I'm building a sales team for summer 2027, with training and commission pay. Book a 10-minute call and we'll see if it's a fit." |
 | 3 | H1 | "Sell this summer. Get paid on what you sell." |
-| 4 | hero lead | removed the product word after "C Spire" |
-| 5 | proof strip | "Selling for C Spire" |
+| 4 | hero lead | now "I'm building a sales team for summer 2027, with training and commission pay."; the partner company name is removed |
+| 5 | proof strip | the third-party-company item is removed; two items remain |
 | 6 | About H2 | "I've done the work. Now I lead a team." (Ezra confirmed) |
 | 7 | About body | removed the field-sales qualifier before "pest control" |
-| 8 | FAQ 1 answer | "You'd sell C Spire to homeowners. Ask me anything on the call, including how I'm connected to C Spire." |
+| 8 | FAQ 1 answer | "Ask me anything on the call." |
 | 9 | FAQ "Do you only sell ..." | deleted (Ezra confirmed). This also drops the pest control, B2B and insurance mention |
 | 10 | "The job" section | deleted |
 | 11 | alt text, file names | neutral |
 Also: 404 page line now says "sales team".
 
 ### Hidden slots (built, off in `site.config.json`, render nothing)
-Pay numbers, rep quotes, team stats, team photos, new portrait, welcome video, city/region, start dates, third-party reviews, contact email/phone/socials, C Spire footer line.
+Pay numbers, rep quotes, team stats, team photos, new portrait, welcome video, city/region, start dates, third-party reviews, contact email/phone/socials.
 
 ### Still waiting on Ezra
-C Spire permission and wording (D1), confirm the pest control / B2B / insurance mention can stay gone (D3), "I've done the work." wording (D4, confirmed), city and dates, pay details (compliance review first), contact details and socials, real photos and quotes, legal text, Calendly redirect to `/booked/` and reminders, phone required in Calendly, GA4 or Plausible ID.
+confirm the pest control / B2B / insurance mention can stay gone (D3), "I've done the work." wording (D4, confirmed), city and dates, pay details (compliance review first), contact details and socials, real photos and quotes, legal text, Calendly redirect to `/booked/` and reminders, phone required in Calendly, GA4 or Plausible ID.
 
 ### Editing
 Copy: `scripts/build.py`. Values and flags: `site.config.json`. Styles: `assets/css/site.css` (inlined at build). Then: `python3 scripts/build.py && node scripts/check-placeholders.js && node scripts/check-banned-words.js`, commit, push.

@@ -69,7 +69,7 @@ def footer(scripts=("/assets/js/site.js",)):
     if has(cfg["phone"]): contact.append(f'<li><a href="tel:{E(cfg["phone"])}">{E(cfg["phone"])}</a></li>')
     if has(cfg["instagram"]): contact.append(f'<li><a href="{E(cfg["instagram"])}" rel="noopener">Instagram</a></li>')
     if has(cfg["tiktok"]): contact.append(f'<li><a href="{E(cfg["tiktok"])}" rel="noopener">TikTok</a></li>')
-    disc = f'<p class="small" style="margin:0;color:#C4CBD8">{E(cfg["cspireFooterDisclosure"])}</p>' if has(cfg["cspireFooterDisclosure"]) else ""
+    disc = ""
     js = "".join(f'<script src="{s}" defer></script>' for s in scripts)
     return f'''<footer class="site-footer"><div class="wrap"><span>&copy; <span id="year">{datetime.date.today().year}</span> {E(NAME)} · The Winning Team</span>
 <ul><li><a href="/privacy/">Privacy</a></li><li><a href="/sms-terms/">Call &amp; text terms</a></li><li><a href="/earnings-disclaimer/">Earnings disclaimer</a></li>{"".join(contact)}</ul>{disc}</div></footer>
@@ -84,7 +84,7 @@ def cta(loc, micro=True, attr="", block=True, plain=False):
     return f'<div class="cta-block"><a class="{cls}" href="/book/" data-cta="{loc}"{attr}>Book a {MIN}-min call {ARROW}</a>{m}</div>'
 
 faqs = [
-  ("Is this legit?", "You'd sell C Spire to homeowners. Ask me anything on the call, including how I'm connected to C Spire."),
+  ("Is this legit?", "Ask me anything on the call."),
   ("Do I need experience?", "No experience is needed. I train you, and what matters is that you're coachable and willing to talk to people."),
   ("Is it commission-only?", "Pay is commission-based: you're paid on what you sell. I'll walk you through exactly how it works on the call."),
   ("What do I need to start?", "You need to be 18 or older. We'll talk about transportation, availability and anything else on the call."),
@@ -99,21 +99,20 @@ def home():
         {"@type":"Person","name":NAME,"url":SITE+"/","image":SITE+"/assets/img/portrait-800.jpg","worksFor":{"@type":"Organization","name":"The Winning Team"},
          **({"sameAs":[u for u in (cfg["instagram"],cfg["tiktok"]) if has(u)]} if any(has(u) for u in (cfg["instagram"],cfg["tiktok"])) else {})},
         {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]}]}
-    extra = ('<link rel="preload" as="image" href="/assets/img/portrait-800.webp" imagesrcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-800.webp 800w, /assets/img/portrait-1120.webp 1120w" imagesizes="(min-width:900px) 40vw, 92vw" fetchpriority="high">\n'
-             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+    extra = (f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
     faq_html = "".join(f'<details{" open" if i==0 else ""}><summary>{E(q)}</summary><p>{E(a)}</p></details>' for i,(q,a) in enumerate(faqs))
     return head("Sales Jobs, Summer 2027 | Ezra Anderson-Wyche", DESC, "/", extra=extra) + header(home=True) + f'''<main id="main">
 <section class="hero" id="top" aria-labelledby="hero-h"><div class="wrap hero-grid">
 <div class="hero-copy">
 <p class="eyebrow">Now hiring · Summer 2027{region}</p>
 <h1 id="hero-h">Sell this summer. <mark>Get paid on what you sell.</mark></h1>
-<p class="lead">I'm Ezra. I'm building a team to sell C Spire for summer 2027, with training and commission pay. Book a {MIN}-minute call and we'll see if it's a fit.</p>
+<p class="lead">I'm Ezra. I'm building a sales team for summer 2027, with training and commission pay. Book a {MIN}-minute call and we'll see if it's a fit.</p>
 {cta("hero", attr=" data-hero-cta")}
 </div>
-<figure class="portrait"><div class="frame"><picture><source type="image/webp" srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-800.webp 800w, /assets/img/portrait-1120.webp 1120w" sizes="(min-width:900px) 40vw, 92vw"><img src="/assets/img/portrait-800.jpg" width="800" height="1000" alt="Ezra Anderson-Wyche, leader of The Winning Team" fetchpriority="high" decoding="async"></picture></div><figcaption>Ezra Anderson-Wyche, The Winning Team</figcaption></figure>
+<figure class="portrait"><div class="frame"><picture><source type="image/webp" srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-800.webp 800w" sizes="(min-width:1240px) 480px, (min-width:900px) 38vw, 92vw"><img src="/assets/img/portrait-800.jpg" width="800" height="1000" alt="Ezra Anderson-Wyche, leader of The Winning Team" decoding="async"></picture></div><figcaption>Ezra Anderson-Wyche, The Winning Team</figcaption></figure>
 <div class="hero-extra"><ul class="chips"><li>Real person, real calls</li><li>Straight answers on pay</li><li>No resume needed</li></ul><p style="margin:12px 0 0"><a class="text-link" href="#how">See how it works &darr;</a></p></div>
 </div></section>
-<div class="strip" aria-label="About this team"><div class="wrap"><ul><li>Sales team led by Ezra Anderson-Wyche</li><li>Selling for C Spire</li><li>Hiring for summer 2027</li></ul></div></div>
+<div class="strip" aria-label="About this team"><div class="wrap"><ul><li>Sales team led by Ezra Anderson-Wyche</li><li>Hiring for summer 2027</li></ul></div></div>
 <section class="band peach" id="pay" aria-labelledby="pay-h"><div class="wrap pay-grid">
 <div class="sec-head" style="margin:0"><p class="eyebrow">Pay</p><h2 id="pay-h">How you get paid.</h2><p class="lead" style="color:#0F172A">Straight answer, because this is the first thing people want to know.</p></div>
 <div class="card"><p class="pay-big">Pay is commission-based. You earn when you make sales.</p>
@@ -129,13 +128,12 @@ def home():
 </ol>
 {cta("steps", block=False)}
 </div></section>
-<section class="band on-dark" id="about" aria-labelledby="about-h"><div class="wrap about-grid">
-<div class="frame"><picture><source type="image/webp" srcset="/assets/img/about-600.webp"><img src="/assets/img/about-600.jpg" width="600" height="725" alt="Ezra Anderson-Wyche seated at a table" loading="lazy" decoding="async"></picture></div>
+<section class="band on-dark" id="about" aria-labelledby="about-h"><div class="wrap">
 <div class="about-copy"><p class="eyebrow">Who you'd work with</p><h2 id="about-h">I've done the work. Now I <mark>lead a team.</mark></h2>
 <p>My background is in direct sales, from pest control to conversations that help people take the next step. It taught me to listen, stay consistent, and take ownership of the outcome.</p>
 <p>Today I'm building The Winning Team and growing as a leader. My job is to train you, be honest about the work, and help you find a sales role where you can succeed.</p></div>
 </div></section>
-<section class="band" id="faq" aria-labelledby="faq-h"><div class="wrap">
+<section class="band" id="faq" aria-labelledby="faq-h"><div class="wrap faq-grid">
 <div class="sec-head"><p class="eyebrow">FAQ</p><h2 id="faq-h">Straight answers.</h2></div>
 <div class="faq">{faq_html}</div>
 </div></section>
