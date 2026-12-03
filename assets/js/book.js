@@ -2,7 +2,7 @@
 (function(){
   "use strict";
   var CAL = "https://calendly.com/ezraa10/recruiting-intro-call";
-  var THEME = "hide_gdpr_banner=1&background_color=0d1410&text_color=f1eee4&primary_color=c7ad70";
+  var THEME = "hide_gdpr_banner=1&background_color=ffffff&text_color=0f172a&primary_color=2b3fe0";
   var form = document.getElementById("qualify"), cal = document.getElementById("cal"), box = document.getElementById("cal-box");
   var note = document.getElementById("q-note"), fallback = document.getElementById("cal-fallback"), loading = document.getElementById("cal-loading");
   var heading = document.getElementById("cal-heading"), tz = document.getElementById("tz"), done = document.getElementById("booked-panel");
