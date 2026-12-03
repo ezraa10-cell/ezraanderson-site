@@ -74,8 +74,8 @@ section.band{padding:72px 0}
 .sec-head{max-width:720px;margin-bottom:32px}
 .sec-head h2{margin-bottom:16px}
 .card{background:var(--white);border:1px solid var(--ink-line);border-radius:24px;padding:28px;box-shadow:0 1px 0 var(--ink-line),0 12px 32px -16px rgba(15,23,42,.18)}
-.pay-grid{display:grid;gap:24px}
-.pay-big{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.15;letter-spacing:-.01em;margin-bottom:16px}
+
+
 .card p:last-child{margin-bottom:0}
 .steps{list-style:none;margin:0 0 32px;padding:0;display:grid;gap:16px;counter-reset:s;position:relative}
 .steps li{counter-increment:s;background:var(--white);border:1px solid var(--ink-line);border-radius:24px;padding:24px 24px 24px 92px;position:relative;box-shadow:0 1px 0 var(--ink-line),0 12px 32px -16px rgba(15,23,42,.18)}
@@ -132,7 +132,7 @@ legend{font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:1
 .choice input:focus-visible+span{outline:3px solid var(--volt);outline-offset:3px}
 .choice input:checked+span{background:var(--ink);color:var(--paper)}
 .choice input:checked+span:before{content:"";width:6px;height:12px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
-#how,#pay,#about,#faq,#top{scroll-margin-top:88px}
+#how,#about,#faq,#top{scroll-margin-top:88px}
 .cal-section{scroll-margin-top:88px;border-top:2px solid var(--ink);padding-top:32px;margin-top:8px}
 .cal-section h2{font-size:28px;margin-bottom:8px}
 .note{color:var(--ok);font-weight:600;margin:8px 0}
@@ -173,14 +173,14 @@ legend{font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:1
  .hero-copy{grid-column:1;grid-row:1}
  .hero .btn-block{width:auto;flex:0 1 360px;max-width:360px}
  .portrait .frame{box-shadow:10px 10px 0 var(--ink)}
- .pay-big{font-size:32px}
- .pay-grid .card{margin-top:0}
+ 
+
  .faq-grid{grid-template-columns:4fr 8fr;gap:48px;align-items:start}
  .faq-grid .sec-head{margin-bottom:0}
  .strip li{font-size:16px}
  .strip ul{flex-direction:row;justify-content:center;gap:48px}
  section.band,.final{padding:120px 0}
- .pay-grid{grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+ 
  .steps{grid-template-columns:repeat(3,1fr)}
  .steps li{padding:88px 24px 24px}
  .steps li:before{left:24px;top:20px}

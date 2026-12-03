@@ -14,7 +14,7 @@ CSS = open(os.path.join(ROOT, "assets/css/site.css")).read()
 CSS = re.sub(r"/\*.*?\*/", "", CSS)
 CSS = re.sub(r"\s*\n\s*", "", CSS)
 BUILD_DATE = datetime.date.today().isoformat()
-DESC = "I'm Ezra. I'm building a sales team for summer 2027, with training and commission pay. Book a 10-minute call and we'll see if it's a fit."
+DESC = "I'm Ezra. I'm building a sales team for summer 2027. Book a 10-minute call and we'll see if it's a fit."
 OGALT = "Sell this summer. Get paid on what you sell. Book a 10-minute call with Ezra Anderson-Wyche."
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -56,7 +56,7 @@ def head(title, desc, path, robots="index,follow", extra="", img_alt=OGALT):
 
 def header(cta=True, nav=True, home=False):
     p = "" if home else "/"
-    links = f'<nav class="nav" aria-label="Main"><a href="{p}#how">How it works</a><a href="{p}#pay">Pay</a><a href="{p}#faq">FAQ</a></nav>' if nav else ""
+    links = f'<nav class="nav" aria-label="Main"><a href="{p}#how">How it works</a><a href="{p}#faq">FAQ</a></nav>' if nav else ""
     btn = (f'<a class="btn btn-sm" href="/book/" data-cta="header"><span class="label-long">Book a {MIN}-min call</span><span class="label-short">Book a call</span></a>') if cta else ""
     return f'''<body{' class="has-sticky"' if home else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -72,7 +72,7 @@ def footer(scripts=("/assets/js/site.js",)):
     disc = ""
     js = "".join(f'<script src="{s}" defer></script>' for s in scripts)
     return f'''<footer class="site-footer"><div class="wrap"><span>&copy; <span id="year">{datetime.date.today().year}</span> {E(NAME)} · The Winning Team</span>
-<ul><li><a href="/privacy/">Privacy</a></li><li><a href="/sms-terms/">Call &amp; text terms</a></li><li><a href="/earnings-disclaimer/">Earnings disclaimer</a></li>{"".join(contact)}</ul>{disc}</div></footer>
+<ul><li><a href="/privacy/">Privacy</a></li><li><a href="/sms-terms/">Call &amp; text terms</a></li>{"".join(contact)}</ul>{disc}</div></footer>
 {js}
 </body>
 </html>
@@ -84,7 +84,6 @@ def cta(loc, attr="", block=True, plain=False):
 
 faqs = [
   ("Do I need experience?", "No experience is needed. I train you, and what matters is that you're coachable and willing to talk to people."),
-  ("Is it commission-only?", "Pay is commission-based: you're paid on what you sell. I'll walk you through exactly how it works on the call."),
   ("What do I need to start?", "You need to be 18 or older. We'll talk about transportation, availability and anything else on the call."),
   ("What happens on the call?", f"It's {MIN} minutes. I'll ask what you're looking for, explain the job, and answer your questions. If it's a fit, we set up the next step."),
   ("What if I can't make my call time?", "Use the reschedule link in your confirmation email."),
@@ -104,19 +103,13 @@ def home():
 <div class="hero-copy">
 <p class="eyebrow">Now hiring · Summer 2027{region}</p>
 <h1 id="hero-h">Sell this summer. <mark>Get paid on what you sell.</mark></h1>
-<p class="lead">I'm Ezra. I'm building a sales team for summer 2027, with training and commission pay. Book a {MIN}-minute call and we'll see if it's a fit.</p>
+<p class="lead">I'm Ezra. I'm building a sales team for summer 2027. Book a {MIN}-minute call and we'll see if it's a fit.</p>
 {cta("hero", attr=" data-hero-cta")}
 <p class="how-link"><a class="text-link" href="#how">See how it works &darr;</a></p>
 </div>
 <figure class="portrait"><div class="frame"><picture><source type="image/webp" srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-800.webp 800w" sizes="(min-width:1240px) 480px, (min-width:900px) 38vw, 92vw"><img src="/assets/img/portrait-800.jpg" width="800" height="1000" alt="Ezra Anderson-Wyche, leader of The Winning Team" decoding="async"></picture></div><figcaption>Ezra Anderson-Wyche, The Winning Team</figcaption></figure>
 </div></section>
 <div class="strip" aria-label="About this team"><div class="wrap"><ul><li>Sales team led by Ezra Anderson-Wyche</li><li>Hiring for summer 2027</li></ul></div></div>
-<section class="band peach" id="pay" aria-labelledby="pay-h"><div class="wrap pay-grid">
-<div class="sec-head" style="margin:0"><h2 id="pay-h">How you get paid.</h2></div>
-<div class="card"><p class="pay-big">Pay is commission-based. You earn when you make sales.</p>
-<p>Commission per sale, bonuses, when you're paid and any costs you cover: <a class="text-link" href="/book/" data-cta="pay">ask me on the call</a> and I'll walk you through the full breakdown.</p>
-<p class="small">Results vary. Pay depends on your sales. <a href="/earnings-disclaimer/" style="color:#2B3FE0">Earnings disclaimer</a></p></div>
-</div></section>
 <section class="band" id="how" aria-labelledby="how-h"><div class="wrap">
 <div class="sec-head"><h2 id="how-h">From here to your first day.</h2></div>
 <ol class="steps">
@@ -145,24 +138,18 @@ def home():
 ''' + footer()
 
 def book():
-    return head("Book a 10-Minute Call | " + NAME, f"Two quick questions, then pick a time for a {MIN}-minute intro call.", "/book/") + header(cta=False) + f'''<main id="main" class="book-main"><div class="narrow">
-<p class="progress" id="step-label">Step 1 of 2: Two quick questions</p>
+    return head("Book a 10-Minute Call | " + NAME, f"Pick a time for a {MIN}-minute intro call.", "/book/") + header(cta=False) + f'''<main id="main" class="book-main"><div class="narrow">
+<p class="progress" id="step-label">Step 1 of 2</p>
 <h1>Book your {MIN}-minute call.</h1>
-<p class="lead">Two quick questions, then pick a time.</p>
 <p class="consent">By choosing a time, you agree to be contacted by call or text by {E(NAME)} about this opportunity at the number you enter. Msg &amp; data rates may apply. Reply STOP to stop texts. See <a href="/sms-terms/" style="color:#2B3FE0">Call &amp; text terms</a>.</p>
 <form id="qualify" novalidate>
 <fieldset><legend>Are you 18 or older?</legend><div class="choices two">
 <label class="choice"><input type="radio" name="q1" value="yes"><span>Yes</span></label>
 <label class="choice"><input type="radio" name="q1" value="no"><span>No</span></label></div></fieldset>
-<fieldset><legend>This job is paid on commission: you earn when you make sales. Are you okay with that?</legend><div class="choices three">
-<label class="choice"><input type="radio" name="q2" value="yes"><span>Yes</span></label>
-<label class="choice"><input type="radio" name="q2" value="questions"><span>I have questions</span></label>
-<label class="choice"><input type="radio" name="q2" value="no"><span>No</span></label></div></fieldset>
 </form>
 <section class="cal-section" id="cal" hidden aria-labelledby="cal-heading">
 <h2 id="cal-heading" tabindex="-1">Step 2 of 2: Pick a time</h2>
 <p class="small">Times are shown in your time zone (<span id="tz">detected automatically</span>).</p>
-<p class="note" id="q-note" hidden>Great: bring them to the call.</p>
 <div class="cal-box" id="cal-box"><div class="cal-loading" id="cal-loading">Loading times…</div></div>
 <div class="cal-fallback" id="cal-fallback" hidden><p class="small">If the calendar doesn't show up, open the booking page directly:</p><a class="btn" href="{E(cfg["calendlyUrl"])}" target="_blank" rel="noopener">Open booking page {ARROW}</a></div>
 <div class="booked-panel" id="booked-panel" hidden><h2>What happens next</h2><ol><li>Your confirmation email has the details and a calendar invite.</li><li>Have one question ready, and a quiet spot if you can.</li></ol><p class="small">Can't make it? Reschedule or cancel from your confirmation email.</p></div>
@@ -190,11 +177,10 @@ def booked():
 def stay():
     body = {
       "age": ("This role is for people 18 and older.", "When you're 18, come back and book a call."),
-      "pay": ("That's fair.", 'This job is paid on commission, so it\'s not for everyone. If you want to see how pay works first, <a href="/#pay">read it here</a>.'),
     }
     variants = "".join(f'<div data-reason="{k}" hidden><h1>{E(h)}</h1><p class="lead">{b}</p></div>' for k,(h,b) in body.items())
     return head("Stay in Touch | " + NAME, "Not ready to book yet? That's okay.", "/stay-in-touch/", robots="noindex,follow") + header(cta=False) + f'''<main id="main" class="book-main"><div class="narrow">
-{variants}<div data-reason="default"><h1>Not ready yet? That's okay.</h1><p class="lead">Take your time. Read through <a href="/#how">how it works</a> and <a href="/#pay">how pay works</a>, and book a call whenever you're ready.</p></div>
+{variants}<div data-reason="default"><h1>Not ready yet? That's okay.</h1><p class="lead">Take your time. Read through <a href="/#how">how it works</a>, and book a call whenever you're ready.</p></div>
 <p style="margin-top:24px"><a class="btn" href="/book/" data-cta="stay">Changed your mind? Book a call {ARROW}</a></p>
 <p class="small" style="margin-top:32px"><a class="text-link" href="/">&larr; Back to the home page</a></p>
 </div></main>
@@ -231,15 +217,12 @@ pages = {
      '<p class="notice">Full call and text terms are being prepared.</p>'
      f'<p>When you book a call, you agree to be contacted by call or text by {E(NAME)} about this opportunity at the number you enter. Msg &amp; data rates may apply. Reply STOP to any text to stop texts.</p>'
      '<p>To cancel or move your call, use the link in your Calendly confirmation email.</p>'),
-  "earnings-disclaimer/index.html": legal("/earnings-disclaimer/", "Earnings Disclaimer", "Earnings disclaimer",
-     '<p>Pay for this role is commission-based: you earn when you make sales. What you earn depends on your own sales, and results vary from person to person.</p>'
-     '<p>This site does not promise or project any level of income and does not show typical, average or top earnings.</p>'),
   "404.html": notfound(),
 }
 for rel, content in pages.items():
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w").write(content)
-urls = ["/", "/book/", "/privacy/", "/sms-terms/", "/earnings-disclaimer/"]
+urls = ["/", "/book/", "/privacy/", "/sms-terms/"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{BUILD_DATE}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /booked/\nDisallow: /site.config.json\n\nSitemap: {SITE}/sitemap.xml\n")

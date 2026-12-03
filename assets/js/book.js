@@ -1,10 +1,10 @@
-/* /book/: two questions, then the Calendly inline embed (loaded only after qualifying). */
+/* /book/: age question, then the Calendly inline embed (loaded only after qualifying). */
 (function(){
   "use strict";
   var CAL = "https://calendly.com/ezraa10/recruiting-intro-call";
   var THEME = "hide_gdpr_banner=1&background_color=ffffff&text_color=0f172a&primary_color=2b3fe0";
   var form = document.getElementById("qualify"), cal = document.getElementById("cal"), box = document.getElementById("cal-box");
-  var note = document.getElementById("q-note"), fallback = document.getElementById("cal-fallback"), loading = document.getElementById("cal-loading");
+  var fallback = document.getElementById("cal-fallback"), loading = document.getElementById("cal-loading");
   var heading = document.getElementById("cal-heading"), tz = document.getElementById("tz"), done = document.getElementById("booked-panel");
   var store = {get:function(k){try{return sessionStorage.getItem(k);}catch(e){return null;}}, set:function(k,v){try{sessionStorage.setItem(k,v);}catch(e){}}};
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -19,26 +19,23 @@
   function utm(){ var u={}; try{ u = JSON.parse(store.get("ea_utm")||"{}"); }catch(e){} var q=new URLSearchParams(location.search);
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","ref"].forEach(function(k){ if(q.get(k)) u[k]=q.get(k).slice(0,100); }); return u; }
   function val(n){ var c = form.querySelector('input[name="'+n+'"]:checked'); return c ? c.value : null; }
-  function answerText(v){ return v === "questions" ? "I have questions" : (v === "yes" ? "Yes" : "No"); }
   function evaluate(fromUser){
-    var a = val("q1"), b = val("q2");
+    var a = val("q1");
     if(a === "no"){ track("qualify_fail",{reason:"age"}); location.href = "/stay-in-touch/?reason=age"; return; }
-    if(b === "no"){ track("qualify_fail",{reason:"pay"}); location.href = "/stay-in-touch/?reason=pay"; return; }
-    note.hidden = b !== "questions";
-    if(a === "yes" && (b === "yes" || b === "questions")){
+    if(a === "yes"){
       if(cal.hidden){ track("qualify_pass"); }
       cal.hidden = false;
       document.getElementById("step-label").textContent = "Step 2 of 2: Pick a time";
       if(fromUser){ cal.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"}); heading.focus({preventScroll:true}); }
-      loadCalendly(b);
+      loadCalendly();
     }
   }
-  function loadCalendly(b){
+  function loadCalendly(){
     if(loaded) return; loaded = true;
     var u = utm();
     var src = u.utm_source || u.ref || "direct";
     var opts = { url: CAL + "?" + THEME, parentElement: box,
-      prefill: { customAnswers: { a1: "Screening: 18+ = Yes; Commission OK = " + answerText(b) + "; Source = " + src } },
+      prefill: { customAnswers: { a1: "Screening: 18+ = Yes; Source = " + src } },
       utm: {} };
     var map = {utmSource:u.utm_source, utmMedium:u.utm_medium, utmCampaign:u.utm_campaign, utmContent:u.utm_content || u.ref, utmTerm:u.utm_term};
     Object.keys(map).forEach(function(k){ if(map[k]) opts.utm[k] = map[k]; });
@@ -75,7 +72,7 @@
     evaluate(true);
   });
   // Restore answers on refresh / back.
-  ["q1","q2"].forEach(function(n){ var v = store.get("ea_"+n); if(v){ var el = form.querySelector('input[name="'+n+'"][value="'+v+'"]'); if(el) el.checked = true; } });
-  if(val("q1") === "yes" && val("q2") && val("q2") !== "no") evaluate(false);
-  window.addEventListener("pageshow", function(){ if(val("q1") === "no" || val("q2") === "no"){ form.reset(); store.set("ea_q1",""); store.set("ea_q2",""); } });
+  ["q1"].forEach(function(n){ var v = store.get("ea_"+n); if(v){ var el = form.querySelector('input[name="'+n+'"][value="'+v+'"]'); if(el) el.checked = true; } });
+  if(val("q1") === "yes") evaluate(false);
+  window.addEventListener("pageshow", function(){ if(val("q1") === "no"){ form.reset(); store.set("ea_q1",""); } });
 })();

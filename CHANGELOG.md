@@ -1,5 +1,8 @@
 # Changelog: ezraanderson.org
 
+## 2026-12-02: Pay details come off the site
+Pay is explained only on the call. The Pay section, the related FAQ, the disclaimer page and footer link, and the booking-form question about how the role is paid are removed. Nav no longer has a Pay item. The H1 is unchanged. The word-gate now also blocks the two pay-structure terms.
+
 ## 2026-12-02: Cleanup pass (less is more)
 Removed reassurance lines and a few extra labels and duplicate buttons, per Ezra. The call button and core wording stay. The word-gate now also blocks the dropped reassurance phrases. See the Site Builder report for the full list of extra cuts.
 
@@ -14,9 +17,9 @@ Built from `reset-brief.md` on top of 23e7c27 (pre-reset tag `pre-reset-2026-12-
 | # | Where | Edit |
 |---|---|---|
 | 1 | title | removed the product word |
-| 2 | meta description, OG, Twitter, JSON-LD | now: "I'm Ezra. I'm building a sales team for summer 2027, with training and commission pay. Book a 10-minute call and we'll see if it's a fit." |
+| 2 | meta description, OG, Twitter, JSON-LD | now: "I'm Ezra. I'm building a sales team for summer 2027, Book a 10-minute call and we'll see if it's a fit." |
 | 3 | H1 | "Sell this summer. Get paid on what you sell." |
-| 4 | hero lead | now "I'm building a sales team for summer 2027, with training and commission pay."; the partner company name is removed |
+| 4 | hero lead | now "I'm building a sales team for summer 2027"; the partner company name is removed |
 | 5 | proof strip | the third-party-company item is removed; two items remain |
 | 6 | About H2 | "I've done the work. Now I lead a team." (Ezra confirmed) |
 | 7 | About body | removed the field-sales qualifier before "pest control" |
