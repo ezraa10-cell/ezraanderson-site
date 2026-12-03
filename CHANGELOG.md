@@ -1,5 +1,8 @@
 # Changelog: ezraanderson.org
 
+## 2026-12-02: Cleanup pass (less is more)
+Removed reassurance lines and a few extra labels and duplicate buttons, per Ezra. The call button and core wording stay. The word-gate now also blocks the dropped reassurance phrases. See the Site Builder report for the full list of extra cuts.
+
 ## 2026-12-02: Full visual reset (copy locked)
 Built from `reset-brief.md` on top of 23e7c27 (pre-reset tag `pre-reset-2026-12-02`). Ezra approved rebuilding and publishing this site and confirmed the two copy cuts below.
 

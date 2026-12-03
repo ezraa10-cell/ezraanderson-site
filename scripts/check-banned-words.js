@@ -4,7 +4,7 @@
 const fs = require("fs"), path = require("path");
 const root = path.resolve(__dirname, "..");
 const a = ["door", "[\\s-]*", "to", "[\\s-]*", "door"].join("");
-const re = new RegExp([a, "\\b" + "fib" + "er\\b", "\\b" + "fib" + "re\\b", "\\bd2" + "d\\b", "\\bdo" + "ors\\b", "knock(ing)?\\s+on", "c[\\s-]*" + "spire", "csp" + "ire"].join("|"), "i");
+const re = new RegExp([a, "\\b" + "fib" + "er\\b", "\\b" + "fib" + "re\\b", "\\bd2" + "d\\b", "\\bdo" + "ors\\b", "knock(ing)?\\s+on", "c[\\s-]*" + "spire", "csp" + "ire", "no\\s+" + "pressure", "\\bi\\s+" + "call\\s+you", "\\bleg" + "it\\b"].join("|"), "i");
 const skip = new Set([".git", "node_modules"]);
 const textExt = new Set([".html", ".css", ".js", ".json", ".txt", ".xml", ".md", ".svg", ".py", ".csv"]);
 const bad = []; let files = 0;
